@@ -1,0 +1,28 @@
+# 构建产物
+build/
+classes/
+dexout/
+gen/
+res.zip
+app/**/*.apk
+app_lsp/**/*.apk
+*.apk.idsig
+base.apk
+unsigned.apk
+aligned.apk
+
+# 签名材料（切勿上传）
+*.keystore
+*.jks
+*.p12
+
+# 本地环境
+local.properties
+.idea/
+*.iml
+.DS_Store
+*.log
+*.bak
+
+# 测试产物
+test/*.class
