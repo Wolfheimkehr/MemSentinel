@@ -1,6 +1,6 @@
-import com.doubao.memsentinel.TombLogic;
-import com.doubao.memsentinel.RootTomb;
-import com.doubao.memsentinel.lspatch.FreezeCore;
+import xyz.p20081021.memsentinel.TombLogic;
+import xyz.p20081021.memsentinel.RootTomb;
+import xyz.p20081021.memsentinel.lspatch.FreezeCore;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -17,9 +17,9 @@ import java.util.Map;
  *
  * 运行：
  *   javac -d out test/TestRunner.java \
- *         app/src/com/doubao/memsentinel/TombLogic.java \
- *         app/src/com/doubao/memsentinel/RootTomb.java \
- *         app_lsp/src/com/doubao/memsentinel/lspatch/FreezeCore.java
+ *         app/src/xyz/p20081021/memsentinel/TombLogic.java \
+ *         app/src/xyz/p20081021/memsentinel/RootTomb.java \
+ *         app_lsp/src/xyz/p20081021/memsentinel/lspatch/FreezeCore.java
  *   java -cp out TestRunner
  */
 public class TestRunner {

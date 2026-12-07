@@ -27,13 +27,13 @@ LSPosed 加载模块时按以下顺序找入口类：
 
 两者都没有时，`handleLoadPackage()` 永远不会被调用。模块在 LSPosed 管理器里**能被列出、能勾选、能显示已启用**（因为 `xposedmodule` meta-data 是完整的），但实际上一行钩子代码都没跑。
 
-成因：`app_lsp/build.sh` 只用 `aapt2 link` 打包 `res/` 与清单，而 **aapt2 不会打包 assets**，脚本里也没有手动 `zip` 进去。`app/src/.../assets/xposed_init` 文件本身是存在的（内容为 `com.doubao.memsentinel.lspatch.Entry`），只是没进 APK。
+成因：`app_lsp/build.sh` 只用 `aapt2 link` 打包 `res/` 与清单，而 **aapt2 不会打包 assets**，脚本里也没有手动 `zip` 进去。`app/src/.../assets/xposed_init` 文件本身是存在的（内容为 `xyz.p20081021.memsentinel.lspatch.Entry`），只是没进 APK。
 
 修复：
 
 - 构建脚本补上 `zip -r unsigned.apk assets`，并同时写入 `META-INF/xposed/java_init.list`（两种约定都满足）。
 - 增加构建期自检：APK 内找不到 `xposed_init` 就直接构建失败，不再产出「看起来正常」的坏包。
-- 修复后的 `MemSentinel_LSPatch_v1.21.0.apk` 已包含这两个文件。
+- 修复后的 `MemSentinel_LSPatch_v1.22.0.apk` 已包含这两个文件。
 
 > 安装后必须在 LSPosed 里确认：模块状态为「已激活」，作用域勾选「系统框架（android）」，然后**重启手机**。
 > 模块主界面「模块钩子」一行显示心跳秒数，才说明入口真的被调用了。
@@ -133,8 +133,8 @@ LSPosed 加载模块时按以下顺序找入口类：
 
 ## 四、真机验证步骤
 
-1. 安装 `MemSentinel_LSPatch_v1.21.0.apk`，在 LSPosed 中确认模块**已激活**、作用域勾选「系统框架」，重启手机。
-2. 安装 `MemSentinel_v2.23.0.apk`，授予 root。进入「墓碑」页，确认顶部显示：
+1. 安装 `MemSentinel_LSPatch_v1.22.0.apk`，在 LSPosed 中确认模块**已激活**、作用域勾选「系统框架」，重启手机。
+2. 安装 `MemSentinel_v2.24.0.apk`，授予 root。进入「墓碑」页，确认顶部显示：
    - 模块钩子：运行中（心跳 N 秒前）
    - 平台能力：cgroup v2 冻结可用 / 内核未开放冻结器
 3. 添加一个可牺牲的第三方应用到冻结清单，按 Home 退到后台，等待「延迟秒数」。

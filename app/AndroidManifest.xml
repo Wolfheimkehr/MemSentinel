@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.doubao.memsentinel"
-    android:versionCode="71"
-    android:versionName="2.23.0">
+    package="xyz.p20081021.memsentinel"
+    android:versionCode="72"
+    android:versionName="2.24.0">
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <queries>
-        <package android:name="com.doubao.memsentinel.lspatch" />
+        <package android:name="xyz.p20081021.memsentinel.lspatch" />
     </queries>
 
     <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="27" />
@@ -24,7 +24,7 @@
         android:theme="@android:style/Theme.Material.NoActionBar">
 
         <activity
-            android:name="com.doubao.memsentinel.MainActivity"
+            android:name="xyz.p20081021.memsentinel.MainActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
@@ -36,28 +36,28 @@
         </activity>
 
         <service
-            android:name="com.doubao.memsentinel.AutoService"
+            android:name="xyz.p20081021.memsentinel.AutoService"
             android:exported="false"
             android:foregroundServiceType="dataSync"
             android:stopWithTask="false" />
 
         <service
-            android:name="com.doubao.memsentinel.PersistJobService"
+            android:name="xyz.p20081021.memsentinel.PersistJobService"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <provider
-            android:name="com.doubao.memsentinel.WhiteProvider"
-            android:authorities="com.doubao.memsentinel.white"
+            android:name="xyz.p20081021.memsentinel.WhiteProvider"
+            android:authorities="xyz.p20081021.memsentinel.white"
             android:exported="true" />
 
         <receiver
-            android:name="com.doubao.memsentinel.ReviveReceiver"
+            android:name="xyz.p20081021.memsentinel.ReviveReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="com.doubao.memsentinel.REVIVE" />
+                <action android:name="xyz.p20081021.memsentinel.REVIVE" />
             </intent-filter>
         </receiver>
     </application>

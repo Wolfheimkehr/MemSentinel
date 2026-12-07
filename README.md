@@ -10,7 +10,7 @@
 
 ## 功能
 
-### 主程序 `com.doubao.memsentinel`
+### 主程序 `xyz.p20081021.memsentinel`
 - 内存总览：MemTotal / MemAvailable / Zram / Swap / 内存融合，实时曲线
 - 进程排行：按占用排序，支持单进程详情
 - 策略链清理：`节流 → Trim Memory → 文件缓存回收 → Zram 缓冲 → 兜底逐出`，逐级递进，前一级见效就停
@@ -22,7 +22,7 @@
 - 白名单、强杀拦截、adj 拉回、心跳检测
 - 模块日志一键导出到 `/sdcard/Download/`
 
-### LSPosed 模块 `com.doubao.memsentinel.lspatch`
+### LSPosed 模块 `xyz.p20081021.memsentinel.lspatch`
 - 运行在 `system_server` 内，Hook AMS 的进程生命周期
 - 后台进程 adj 拉回、拦截强杀、白名单豁免
 - 墓碑冻结引擎（见下）
@@ -146,7 +146,7 @@ XPOSED_JAR=/path/to/api-82.jar ./app_lsp/build.sh
 │   ├── AndroidManifest.xml
 │   ├── build.sh
 │   ├── res/
-│   └── src/com/doubao/memsentinel/
+│   └── src/xyz/p20081021/memsentinel/
 │       ├── MainActivity.java      UI、监控、墓碑判定、日志导出
 │       ├── AutoService.java       前台服务、策略链、白名单、evict
 │       ├── Brain.java             使用习惯评分
@@ -160,7 +160,7 @@ XPOSED_JAR=/path/to/api-82.jar ./app_lsp/build.sh
 ├── app_lsp/                 LSPosed 模块
 │   ├── AndroidManifest.xml
 │   ├── build.sh
-│   └── src/com/doubao/memsentinel/lspatch/
+│   └── src/xyz/p20081021/memsentinel/lspatch/
 │       ├── Entry.java             Hook 入口、配置、墓碑循环、日志
 │       ├── FreezeCore.java         冻结决策纯逻辑（可单测）
 │       ├── FreezeEngine.java       冻结执行引擎（探测/级联/解冻/binder）

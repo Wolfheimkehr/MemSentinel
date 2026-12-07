@@ -20,8 +20,8 @@
 
 | 方向 | 载体 | 内容 |
 |---|---|---|
-| 主 → 模块 | 主程序 Provider `com.doubao.memsentinel.white` | 白名单、墓碑名单、冻结延迟、解冻序号 |
-| 模块 → 主 | 模块 Provider `com.doubao.memsentinel.lspatch.cfg` | 状态串、诊断信息、环形日志 |
+| 主 → 模块 | 主程序 Provider `xyz.p20081021.memsentinel.white` | 白名单、墓碑名单、冻结延迟、解冻序号 |
+| 模块 → 主 | 模块 Provider `xyz.p20081021.memsentinel.lspatch.cfg` | 状态串、诊断信息、环形日志 |
 | 主读日志 | root 直接读 `shared_prefs/mcfg.xml` | 绕开 Provider 权限，失败再回退 `content query` |
 
 ## 冻结循环（模块侧）

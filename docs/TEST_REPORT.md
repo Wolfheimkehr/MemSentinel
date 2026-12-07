@@ -1,7 +1,7 @@
 # MemSentinel 测试报告
 
 时间：2026-12-07
-被测版本：主程序 v2.23.0 (vC71)、模块 v1.21.0 (vC29)
+被测版本：主程序 v2.24.0 (vC72)、模块 v1.22.0 (vC30)
 
 ## 一、逻辑单测（72 项，全通过）
 
@@ -9,9 +9,9 @@
 
 ```bash
 javac -d out test/TestRunner.java \
-      app/src/com/doubao/memsentinel/TombLogic.java \
-      app/src/com/doubao/memsentinel/RootTomb.java \
-      app_lsp/src/com/doubao/memsentinel/lspatch/FreezeCore.java
+      app/src/xyz/p20081021/memsentinel/TombLogic.java \
+      app/src/xyz/p20081021/memsentinel/RootTomb.java \
+      app_lsp/src/xyz/p20081021/memsentinel/lspatch/FreezeCore.java
 java -cp out TestRunner
 ```
 
@@ -67,8 +67,8 @@ java -cp out TestRunner
 两个 APK 均已在本地产出并签名：
 
 ```
-MemSentinel_v2.23.0.apk        versionCode 71  targetSdk 27
-MemSentinel_LSPatch_v1.21.0.apk versionCode 29 targetSdk 33
+MemSentinel_v2.24.0.apk        versionCode 71  targetSdk 27
+MemSentinel_LSPatch_v1.22.0.apk versionCode 29 targetSdk 33
 ```
 
 模块 APK 内已确认包含：

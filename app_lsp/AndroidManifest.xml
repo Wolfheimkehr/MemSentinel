@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.doubao.memsentinel.lspatch"
-    android:versionCode="29"
-    android:versionName="1.21.0">
+    package="xyz.p20081021.memsentinel.lspatch"
+    android:versionCode="30"
+    android:versionName="1.22.0">
 
     <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="33" />
 
@@ -31,7 +31,7 @@
 
         <provider
             android:name=".CfgProvider"
-            android:authorities="com.doubao.memsentinel.lspatch.cfg"
+            android:authorities="xyz.p20081021.memsentinel.lspatch.cfg"
             android:exported="true"
             android:readPermission="android.permission.DUMP"
             android:writePermission="android.permission.DUMP" />
